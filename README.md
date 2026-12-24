@@ -1731,7 +1731,7 @@ jour ne doit pas imposer un détour.
 > Ce sont des gens : ils sont passés en silhouette, et l'accent ne garde que le
 > lien, qui est le vrai sujet.
 
-> **Un domaine n'est pas un module.** ForgeFit occupe « Corps », le Carnet occupe
+> **Un domaine n'est pas un module.** ForgeFit occupe « Corps », l'Univers occupe
 > « Savoir » ; mais « Corps » existerait encore si ForgeFit disparaissait. C'est
 > pourquoi les quatre domaines sont déclarés d'abord, et les modules viennent s'y
 > loger en déclarant leur `category` — jamais l'inverse.
@@ -1823,6 +1823,54 @@ navigation, le téléphone et le contrôle d'écrans se mettent à jour d'eux-m�
 
 > **Aucun module fictif n'est déclaré.** Une tuile qui n'ouvre rien serait une
 > promesse, pas une fonctionnalité.
+
+### Savoir — un univers, une planète par domaine
+
+`frontend/public/savoir/`, `pages/SavoirPage.jsx`, `routes/savoir.js` · route `#/savoir/univers`
+
+Une galaxie dont chaque planète est un domaine de connaissance. Les **maths** sont
+la première : 162 outils, une bibliothèque, deux parcours guidés. Les autres se
+**fondent de l'intérieur** — un nom, un paysage — et poussent avec les notes qu'on
+y plante. Aucune planète vide n'est livrée d'avance : ce serait une promesse.
+
+Le **Carnet**, qui occupait seul ce domaine, est devenu un panneau ouvert partout
+dans ce monde (touche `C`). Ses notes n'ont pas bougé de la table `notes`, qui a
+gagné trois colonnes pour les situer : planète, livre, emplacement. Celles d'avant
+s'y retrouvent « en vrac », un nuage d'éclats dans la galaxie d'où on les range.
+
+Un thème devient un **satellite** : une petite planète qui tourne autour d'une autre
+(« Limites » autour de Maths), où l'on peut aussi se poser. On note là où l'on se
+tient, Maths comprise, en choisissant où l'idée va se ranger. Un seul étage : un
+satellite n'a pas de satellite. Effacer ne perd rien — ses notes reviennent à sa
+planète, celles d'une planète retournent au vrac.
+
+**C'est une application entière dans un cadre**, pas des composants : son moteur
+3D pèse à lui seul plus que tout ForgeFit. Il ne se télécharge qu'en ouvrant
+l'écran, et ses styles ne débordent pas. Servi par la même origine, il partage le
+cookie de session.
+
+| Fichier | Rôle |
+|---|---|
+| `atlas.js` | Le pont : rend au monde l'interface de base de données qu'il attend, servie par `/api/savoir` |
+| `monde-univers.js` | La galaxie et les planètes fondées |
+| `monde-notes.js` | Écrire sur place, idées plantées, satellites dans le ciel |
+| `carnet.js` | Notes, planètes et satellites : données, et panneau |
+| `monde*.js` | La 3D : planète des maths, bibliothèque, livres, personnages, son |
+| `fiches-*.js`, `carte.js`, `parcours*.js` | Le contenu des maths |
+| `polices/` | Cinzel et Literata, hébergées ici (licence OFL) — aucun appel distant |
+
+**Une ligne par chose sue ou fondée** (`savoir_items`) : deux appareils qui
+valident deux livres ne s'écrasent pas. Hors ligne, les écritures attendent dans le
+navigateur et repartent **avant** la lecture suivante — dans l'ordre inverse,
+l'état du serveur effacerait ce qu'on vient d'apprendre. Tout figure dans l'export.
+
+> **Le cadre était une navigation comme une autre.** Le service worker range la
+> dernière page visitée à la place de l'index, pour l'ouvrir hors ligne. Le cadre
+> passait par la même règle : sans exception pour `/savoir/`, Atlas hors réseau se
+> serait ouvert sur la galaxie, sans rien autour.
+
+Ces fichiers n'ont pas d'empreinte dans leur nom : nginx les sert en `no-cache`
+(revalidation), sans quoi un déploiement mélangerait anciens et nouveaux scripts.
 
 ### Le téléphone
 

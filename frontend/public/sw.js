@@ -13,7 +13,7 @@
 // └────────────────────────────────────────────────────────────────────┘
 
 // Le nom porte la version : changer de version purge tout l'ancien.
-const CACHE = 'forgefit-shell-v2';
+const CACHE = 'forgefit-shell-v3';
 const SHELL = ['/', '/index.html', '/icon.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
@@ -86,6 +86,25 @@ self.addEventListener('fetch', (event) => {
   // Jamais l'API, jamais une autre origine.
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/')) return;
+
+  // L’univers du savoir, AVANT la règle de navigation : son cadre est
+  // lui aussi une « navigation », et serait rangé à la place de
+  // l'index d'Atlas — hors ligne, l'application s'ouvrirait sur
+  // lui. Ses fichiers n'ont pas d'empreinte : réseau d'abord, donc.
+  if (url.pathname.startsWith('/savoir/')) {
+    event.respondWith(
+      fetch(request)
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(url.pathname, copy));
+          }
+          return res;
+        })
+        .catch(async () => (await caches.match(url.pathname)) ?? Response.error()),
+    );
+    return;
+  }
 
   // Navigation : le réseau d'abord, le cache en secours. L'inverse
   // servirait une ancienne version de l'application après un

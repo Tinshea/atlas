@@ -56,6 +56,7 @@ const WANTED = {
   // Modules et sections
   app: ['fill', 'squares-four'],
   livre: ['fill', 'books'],
+  planete: ['fill', 'planet'],
   carte: ['fill', 'map-trifold'],
   halterophile: ['fill', 'person-simple-run'],
   assiette: ['fill', 'fork-knife'],

@@ -124,7 +124,7 @@ exportRouter.get('/:dataset.csv', asyncHandler(async (req, res) => {
 exportRouter.get('/data.json', asyncHandler(async (req, res) => {
   const userId = userOf(req);
 
-  const [user, sessions, entries, metrics, programs, foods] = await Promise.all([
+  const [user, sessions, entries, metrics, programs, foods, savoir, notes] = await Promise.all([
     // `calendar_token` est délibérément exclu : c'est un secret
     // d'accès, il n'a rien à faire dans un fichier qu'on transmet.
     query(
@@ -203,6 +203,16 @@ exportRouter.get('/data.json', asyncHandler(async (req, res) => {
          FROM foods WHERE user_id = $1 ORDER BY name`,
       [userId],
     ),
+    query(
+      `SELECT item_key, data, updated_at
+         FROM savoir_items WHERE user_id = $1 ORDER BY item_key`,
+      [userId],
+    ),
+    query(
+      `SELECT id, body, pinned, planet, book, created_at
+         FROM notes WHERE user_id = $1 ORDER BY created_at`,
+      [userId],
+    ),
   ]);
 
   res.set({
@@ -222,12 +232,16 @@ exportRouter.get('/data.json', asyncHandler(async (req, res) => {
       health_metrics: metrics.rows.length,
       programs: programs.rows.length,
       personal_foods: foods.rows.length,
+      savoir: savoir.rows.length,
+      notes: notes.rows.length,
     },
     sessions: sessions.rows,
     food_entries: entries.rows,
     health_metrics: metrics.rows,
     programs: programs.rows,
     personal_foods: foods.rows,
+    savoir: savoir.rows,
+    notes: notes.rows,
   });
 }));
 

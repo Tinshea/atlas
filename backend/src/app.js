@@ -13,6 +13,7 @@ import { weatherRouter } from './routes/weather.js';
 import { appsRouter } from './routes/apps.js';
 import { placesRouter } from './routes/places.js';
 import { notesRouter } from './routes/notes.js';
+import { savoirRouter } from './routes/savoir.js';
 import { tilesRouter } from './routes/tiles.js';
 import { healthRouter } from './routes/health.js';
 import { statsRouter } from './routes/stats.js';
@@ -116,6 +117,7 @@ export function createApp() {
   app.use('/api/apps', appsRouter);
   app.use('/api/places', placesRouter);
   app.use('/api/notes', notesRouter);
+  app.use('/api/savoir', savoirRouter);
   app.use('/api/tiles', tilesRouter);
   app.use('/api/stats', statsRouter);
   app.use('/api/programs', programsRouter);

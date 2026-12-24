@@ -143,16 +143,6 @@ export const api = {
   }),
   deletePlace: (id) => request(`/api/places/${id}`, { method: 'DELETE' }),
 
-  // --- Module Carnet (banc d'essai de la coquille) ---
-  notes: () => request('/api/notes'),
-  addNote: (body) => request('/api/notes', {
-    method: 'POST', body: JSON.stringify({ body }),
-  }),
-  updateNote: (id, patch) => request(`/api/notes/${id}`, {
-    method: 'PATCH', body: JSON.stringify(patch),
-  }),
-  deleteNote: (id) => request(`/api/notes/${id}`, { method: 'DELETE' }),
-
   // --- Charge et progression ---
   // Charge de Foster : RPE x duree, seule unite commune a tous les sports.
   trainingLoad: (days) => request(`/api/stats/load${qs({

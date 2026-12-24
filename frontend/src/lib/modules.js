@@ -114,30 +114,34 @@ export const MODULES = [
     ],
   },
 
-  // ┌─ MODULE DE TEST ────────────────────────────────────────────────┐
-  // │ Volontairement SANS RAPPORT avec l'entraînement. Une coquille   │
-  // │ modulaire qui n'héberge qu'un module ne prouve rien : on ne     │
-  // │ découvre ce qui était réellement couplé qu'en en ajoutant un    │
-  // │ second.                                                          │
-  // │                                                                  │
-  // │ Il apporte sa section, sa table et sa route sans qu'une ligne   │
-  // │ de ForgeFit change. Il se retire en supprimant cette entrée,    │
-  // │ `pages/NotesPage.jsx`, `routes/notes.js` et sa table.           │
+  // ┌─ LE DOMAINE « SAVOIR » ─────────────────────────────────────────┐
+  // │ Il s'ouvre directement sur son univers : une galaxie où chaque   │
+  // │ planète est un domaine de connaissance. Les maths sont la        │
+  // │ première ; les autres se fondent de l'intérieur, sans toucher au │
+  // │ code. Le Carnet, qui occupait seul cette place, y vit désormais : │
+  // │ ses notes sont restées dans la table `notes`.                    │
   // └──────────────────────────────────────────────────────────────────┘
   {
-    key: 'carnet',
-    label: 'Carnet',
+    key: 'univers',
+    label: 'Univers',
     category: 'savoir',
-    glyph: 'livre',
-    tagline: 'Notes — module de test',
+    glyph: 'planete',
+    tagline: 'Des planètes de savoir, et un carnet',
     sections: [
       {
-        key: 'carnet',
-        label: 'Carnet',
-        icon: '📓',
-        glyph: 'livre',
+        key: 'savoir',
+        label: 'Univers',
+        icon: '🪐',
+        glyph: 'planete',
         pages: [
-          { key: 'notes', label: 'Notes', hint: 'Banc d’essai de l’architecture modulaire' },
+          {
+            key: 'univers',
+            label: 'Univers',
+            hint: 'Une planète par domaine, une idée à la fois',
+            // L'écran porte sa propre mise en page et son titre : la
+            // coquille lui laisse toute la place sous la barre du haut.
+            immersive: true,
+          },
         ],
       },
     ],

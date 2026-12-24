@@ -44,3 +44,14 @@ SOFTWARE.
 
 Les médias ne sont **pas redistribués** : seules les URL sont stockées, et les
 images sont chargées depuis le dépôt d'origine.
+
+## Univers du savoir
+
+`frontend/public/savoir/` embarque :
+
+- **three.js** r160 — https://threejs.org — © 2010-2023 Three.js Authors, licence
+  MIT (texte identique à celui reproduit plus haut).
+- **Cinzel** — © 2020 The Cinzel Project Authors — licence SIL OFL 1.1, texte dans
+  `frontend/public/savoir/polices/OFL-cinzel.txt`.
+- **Literata** — © 2017 The Literata Project Authors — licence SIL OFL 1.1, texte
+  dans `frontend/public/savoir/polices/OFL-literata.txt`.
