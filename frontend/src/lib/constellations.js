@@ -1,7 +1,7 @@
 // Le hub — DONNÉES PURES.
 //
 // ┌─ CE QUI SE TROUVE AU-DESSUS DES MODULES ──────────────────────────┐
-// │ Un module est une application : ForgeFit, le Carnet. Une          │
+// │ Un module est une application : ForgeFit, l'Univers. Une          │
 // │ CONSTELLATION est un domaine de vie, et elle survit au module qui │
 // │ l'occupe — « Corps » existerait même si ForgeFit disparaissait.   │
 // │                                                                    │
@@ -69,7 +69,7 @@ export const CONSTELLATIONS = [
   {
     key: 'savoir',
     label: 'Savoir',
-    tagline: 'Lecture, cours, notes, archives',
+    tagline: 'Maths, cours, notes, et la suite',
     glyph: 'livre',
     // Un livre ouvert, la reliure au milieu.
     stars: [

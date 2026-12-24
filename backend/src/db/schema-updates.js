@@ -424,6 +424,28 @@ const STATEMENTS = [
      ON notes (user_id, pinned DESC, created_at DESC)`,
 
   // -------------------------------------------------------------------
+  // L'univers du savoir
+  //
+  // Une ligne par chose sue ou fondée, pas un seul gros document : deux
+  // appareils qui valident deux livres ne s'écrasent pas l'un l'autre.
+  //
+  // Les NOTES n'y sont pas : elles restent dans `notes`, qui gagne de
+  // quoi les situer. Une copie aurait donné deux vérités à accorder.
+  // -------------------------------------------------------------------
+  `CREATE TABLE IF NOT EXISTS savoir_items (
+     user_id    UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+     item_key   TEXT NOT NULL,
+     data       JSONB NOT NULL,
+     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+     PRIMARY KEY (user_id, item_key)
+   )`,
+
+  `ALTER TABLE notes
+     ADD COLUMN IF NOT EXISTS planet TEXT,
+     ADD COLUMN IF NOT EXISTS book   TEXT,
+     ADD COLUMN IF NOT EXISTS place  JSONB`,
+
+  // -------------------------------------------------------------------
   // La carte devient géographique
   //
   // Les lieux étaient posés sur un plan stylisé borné à 0–100. Avec des

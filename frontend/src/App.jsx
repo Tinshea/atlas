@@ -36,7 +36,7 @@ const CoachPage = lazy(() => import('./pages/CoachPage.jsx'));
 const RecipesPage = lazy(() => import('./pages/RecipesPage.jsx'));
 const SyllabusPage = lazy(() => import('./pages/SyllabusPage.jsx'));
 const LevelPage = lazy(() => import('./pages/LevelPage.jsx'));
-const NotesPage = lazy(() => import('./pages/NotesPage.jsx'));
+const SavoirPage = lazy(() => import('./pages/SavoirPage.jsx'));
 
 /**
  * Le téléphone, chargé à la demande.
@@ -77,7 +77,7 @@ const PAGES = {
   sports: SportsPage,
   syllabus: SyllabusPage,
   niveau: LevelPage,
-  notes: NotesPage,
+  univers: SavoirPage,
   apercu: Dashboard,
   tendances: TrendsPage,
   benchmark: BenchmarkPage,
@@ -436,7 +436,7 @@ export default function App() {
       {/* La clé force un remontage à chaque changement de route : sans
           elle, l'animation d'entrée ne rejouerait pas quand on passe
           d'une page à l'autre d'une même section. */}
-      <main className="content page-enter" key={routeToken}>
+      <main className={`content page-enter${page?.immersive ? ' content-immersive' : ''}`} key={routeToken}>
         {hub ? (
           <Suspense fallback={<p className="empty">Chargement…</p>}>
             {/* Le hub porte son propre titre : il n'a ni section ni
@@ -450,10 +450,12 @@ export default function App() {
                 pouvait pas dire sur quelle page il se trouvait. Il devient
                 à la fois la pièce graphique la plus imposante de l'écran
                 et le titre de niveau 1 qui manquait. */}
+            {!page.immersive && (
             <header className="page-head">
               <h1 className="page-title">{page.label}</h1>
               <p className="page-hint">{page.hint}</p>
             </header>
+            )}
             <Suspense fallback={<p className="empty">Chargement…</p>}>
               {/* `navigate` permet à un écran d'en ouvrir un autre : démarrer
                   une séance depuis le calendrier doit conduire au mode
